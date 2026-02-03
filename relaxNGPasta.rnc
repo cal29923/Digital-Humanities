@@ -1,0 +1,18 @@
+# * is zero or more 
+# + is one or more 
+# ? is zero or one 
+
+
+start = recipe 
+recipe = element recipe { meta,  ingredients, procedure }
+    meta = element meta { title, time*, serves, p }
+        title = element title { text }
+        time = element time { text, time_type }
+            time_type = attribute type { "prep"| "cook" | "freeze" }
+        serves = element serves { text }
+        p = element p { text }
+    ingredients = element ingredients { ingredient+ }
+        ingredient = element ingredient { ing_type, text  }
+            # using ing_type to differentiate different attributes of the same name
+            ing_type = attribute type { "Starch" | "Spice"| "liquid" | "herb" | "dairy" }
+    procedure = element procedure {text}
